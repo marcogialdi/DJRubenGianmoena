@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Ruben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a club night poster, loud but tidy
+   IDEA the record sleeve and the flyer pinned at the club door
+   PICTURE a large spinning vinyl with Ruben's label and a sound wave across the hero
+   COLOUR cobalt #2430d6 dominant, deep night #0b0e3a support, hot coral #ff4a2e accent, paper #f5f2ec ink
+   TYPE Anton for names and dates, Archivo for text
+   LAYOUT hero: name across the top, vinyl bleeding off the right, waveform band below; phone: name, vinyl, buttons */
+:root{color-scheme:dark;--cob:#2430d6;--night:#0b0e3a;--deep:#141a63;--hot:#ff4a2e;--paper:#f5f2ec;--lilac:#c3c6ff;--line:rgba(245,242,236,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1.05;letter-spacing:.005em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--lilac);margin:10px 0 0}
+.tag{display:inline-block;background:var(--hot);color:#1a0702;font-weight:800;font-size:13px;padding:2px 8px;border-radius:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--cob) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+nav .logo{font-family:Anton,Impact,sans-serif;font-size:24px;text-decoration:none;margin-right:auto}
+nav .logo b{color:var(--hot);font-weight:400}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 0;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--hot)}
+
+/* hero */
+.hero{background:var(--cob);position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--hot)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:22px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--paper);background:transparent;color:var(--paper);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#1a0702}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.disc{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:end;margin-right:-10%}
+.disc svg{width:100%;height:100%;display:block}
+.spin{transform-origin:50% 50%;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.wave{display:block;width:100%;height:90px;margin-top:28px}
+.next{background:var(--paper);color:var(--night);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:14px max(5vw,16px);font-weight:600}
+.next strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;color:var(--cob)}
+.next a{margin-left:auto;font-weight:800;color:var(--cob)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{margin:0 0 14px;max-width:62ch;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:26px}
+.facts div{border-top:2px solid var(--hot);padding-top:10px}
+.facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+.facts span{font-size:14px;color:var(--lilac)}
+
+/* events */
+.events{background:var(--deep)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.tabs{display:flex;gap:6px;background:var(--night);padding:5px;border-radius:999px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--paper);font:800 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--hot);color:#1a0702}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev .d{font-family:Anton,Impact,sans-serif;line-height:1}
+.ev .d b{display:block;font-size:48px;font-weight:400}
+.ev .d span{font-size:18px;color:var(--lilac);white-space:nowrap}
+.ev h3{font-size:clamp(24px,2.6vw,32px)}
+.ev p{margin:4px 0 0;color:var(--lilac)}
+.ev .act{white-space:nowrap}
+.ev.past .d b{color:var(--lilac)}
+.ev .btn{min-height:44px;padding:0 18px;font-size:15px}
+.empty{padding:28px 0;color:var(--lilac)}
+
+/* mixes */
+.mixes .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.mix{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.cover{width:96px;height:96px;border-radius:8px;display:grid;place-items:center}
+.cover svg{width:72px;height:72px}
+.mix h3{font-size:24px}
+.mix .meta{font-size:14px;color:var(--lilac);margin:2px 0 10px}
+.player{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--hot);color:#1a0702;cursor:pointer;display:grid;place-items:center}
+.bar{flex:1;height:36px}
+.bar svg{width:100%;height:100%;display:block}
+.player a{font-weight:800;font-size:14px;white-space:nowrap}
+
+/* contact */
+.contact{background:var(--cob)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.contact p{font-size:17px;max-width:40ch}
+.direct{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.direct li{display:flex;gap:12px;align-items:center;font-weight:600}
+.direct svg{flex:none;width:24px;height:24px}
+form{background:var(--night);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:block;font-weight:600;font-size:15px}
+label>input,label>select,label>textarea{display:block;margin-top:6px}
+.full{grid-column:1/-1}
+input,textarea,select{font:16px Archivo,sans-serif;color:var(--paper);background:var(--deep);border:1px solid rgba(245,242,236,.35);border-radius:8px;padding:12px;width:100%;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+.req{color:var(--hot)}
+.ok{grid-column:1/-1;background:var(--paper);color:var(--night);border-radius:8px;padding:14px;font-weight:600;display:none}
+.ok.on{display:block}
+.err{color:var(--hot);font-size:14px;grid-column:1/-1;min-height:0;margin:0}
+
+footer{background:#06081f;color:var(--lilac);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer .logo{font-family:Anton,Impact,sans-serif;font-size:28px;color:var(--paper)}
+footer a{font-weight:600;color:var(--paper)}
+
+@media (max-width:820px){
+ .about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .disc{width:78%;justify-self:center;margin:0;order:2}
+ .hero .txt{display:contents}
+ .hero h1{order:1}
+ .hero p.lead{order:3;margin:8px 0 4px}
+ .btns{order:4}
+ .wave{height:60px}
+ .ev{grid-template-columns:5.2em minmax(0,1fr);gap:4px 16px}
+ .ev .d b{font-size:38px}
+ .ev .act{grid-column:2}
+ form{grid-template-columns:minmax(0,1fr)}
+ nav .links{gap:2px 14px}
+ nav .links a{font-size:14px}
+ .next a{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principale"><div class="wrap">
+ <a class="logo" href="#top">DJ RUBEN<b>.</b></a>
+ <div class="links"><a href="#chi">Chi sono</a><a href="#eventi">Eventi</a><a href="#mix">Mix</a><a href="#contatti">Contatti</a></div>
+</div></nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="txt">
+   <h1>Ruben<span>Gianmoena</span></h1>
+   <p class="lead">DJ per club, feste private ed eventi. House, tech house e classici da ballare fino alla chiusura.</p>
+   <div class="btns"><a class="btn main" href="#contatti">Prenota una data</a><a class="btn" href="#mix">Ascolta i mix</a></div>
+  </div>
+  <div class="disc" aria-hidden="true">
+   <svg viewBox="0 0 400 400">
+    <defs>
+     <radialGradient id="vg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#2a2d4a"/><stop offset="1" stop-color="#05060f"/></radialGradient>
+     <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <ellipse cx="214" cy="390" rx="150" ry="10" fill="#000" opacity=".25"/>
+    <g class="spin">
+     <circle cx="200" cy="200" r="194" fill="url(#vg)"/>
+     <g id="grooves" fill="none" stroke="#fff" stroke-opacity=".07"></g>
+     <circle cx="200" cy="200" r="72" fill="#ff4a2e"/>
+     <circle cx="200" cy="200" r="72" fill="none" stroke="#1a0702" stroke-opacity=".25" stroke-width="2"/>
+     <text x="200" y="192" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#1a0702">RUBEN</text>
+     <text x="200" y="218" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="#1a0702">SIDE A · 33⅓</text>
+     <circle cx="200" cy="200" r="6" fill="#0b0e3a"/>
+    </g>
+    <circle cx="200" cy="200" r="194" fill="url(#sh)"/>
+   </svg>
+  </div>
+ </div>
+ <svg class="wave" id="wave" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
+<div class="next" id="nextbar"></div>
+
+<section class="band about" id="chi">
+ <div class="wrap">
+  <div>
+   <h2>Musica per far ballare la gente</h2>
+   <p class="note">Testo di esempio: lo scriviamo insieme a Ruben.</p>
+  </div>
+  <div>
+   <p>Ruben suona da anni nei locali della zona e alle feste di chi vuole una serata che non finisca troppo presto. Legge la pista e costruisce il set sul pubblico che ha davanti, dall'aperitivo al picco della notte.</p>
+   <p>Nei suoi set trovi house, tech house, edit dei classici anni '90 e 2000 e qualche sorpresa. Porta la sua attrezzatura quando serve e si accorda con il locale per luci e impianto.</p>
+   <div class="facts">
+    <div><b>Club</b><span>serate e residenze</span></div>
+    <div><b>Privati</b><span>compleanni, matrimoni, feste</span></div>
+    <div><b>Aziende</b><span>eventi e aperitivi</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band events" id="eventi">
+ <div class="wrap">
+  <div class="head">
+   <h2>Eventi</h2>
+   <div class="tabs" role="tablist" aria-label="Eventi">
+    <button role="tab" id="t-next" aria-selected="true">Prossimi</button>
+    <button role="tab" id="t-past" aria-selected="false">Passati</button>
+   </div>
+  </div>
+  <ul class="list" id="evlist"></ul>
+  <p class="note">Date e locali di esempio: vanno sostituiti con quelli veri.</p>
+ </div>
+</section>
+
+<section class="band mixes" id="mix">
+ <div class="wrap">
+  <div class="head"><h2>Mix da ascoltare</h2></div>
+  <div class="grid" id="mixgrid"></div>
+  <p class="note">Mix di esempio. Sul sito pubblicato qui compariranno i player di SoundCloud o Mixcloud con i set veri di Ruben.</p>
+ </div>
+</section>
+
+<section class="band contact" id="contatti">
+ <div class="wrap">
+  <div>
+   <h2>Prenota Ruben per la tua serata</h2>
+   <p>Raccontami data, luogo e tipo di evento: ti rispondo con disponibilità e preventivo.</p>
+   <ul class="direct">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><a href="https://www.instagram.com/rubengianmoena/">@rubengianmoena</a></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>booking@esempio.it</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+39 333 000 0000</span></li>
+   </ul>
+   <p class="note">Email e telefono sono di esempio.</p>
+  </div>
+  <form id="form" novalidate>
+   <label>Nome <span class="req">*</span><input id="f-name" name="nome" autocomplete="name" required></label>
+   <label>Email <span class="req">*</span><input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+   <label>Tipo di evento<select id="f-type" name="tipo"><option>Serata in club</option><option>Festa privata</option><option>Matrimonio</option><option>Evento aziendale</option><option>Altro</option></select></label>
+   <label>Data<input id="f-date" name="data" type="date"></label>
+   <label class="full">Luogo<input id="f-place" name="luogo" placeholder="Città e locale"></label>
+   <label class="full">Messaggio <span class="req">*</span><textarea id="f-msg" name="messaggio" required placeholder="Quante persone, orari, che musica vi piace…"></textarea></label>
+   <p class="err" id="f-err" role="alert"></p>
+   <div class="full"><button class="btn main" type="submit">Invia richiesta</button></div>
+   <div class="ok" id="f-ok" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ <span class="logo">DJ RUBEN</span>
+ <span>Booking e informazioni: <a href="#contatti">scrivimi</a> · <a href="https://www.instagram.com/rubengianmoena/">Instagram</a></span>
+ <span>© <span id="yr"></span> Ruben Gianmoena</span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+// Eventi di esempio: formato data AAAA-MM-GG
+const EVENTI=[
+ {data:'2026-12-13',ora:'23:30',nome:'Winter Club Night',luogo:'Club di esempio, Trento',link:'#'},
+ {data:'2026-12-24',ora:'22:00',nome:'Vigilia in consolle',luogo:'Locale di esempio, Rovereto',link:'#'},
+ {data:'2026-12-31',ora:'23:00',nome:'Capodanno 2027',luogo:'Discoteca di esempio, Riva del Garda',link:'#'},
+ {data:'2027-01-17',ora:'18:30',nome:'Aperitivo house',luogo:'Bar di esempio, Trento',link:'#'},
+ {data:'2026-11-22',ora:'23:30',nome:'Saturday Session',luogo:'Club di esempio, Trento'},
+ {data:'2026-11-01',ora:'22:00',nome:'Halloween Party',luogo:'Locale di esempio, Bolzano'},
+ {data:'2026-10-11',ora:'21:00',nome:'Festa privata',luogo:'Villa di esempio, Lago di Garda'},
+ {data:'2026-08-15',ora:'22:00',nome:'Ferragosto in spiaggia',luogo:'Lido di esempio, Riva del Garda'}
+];
+const MIX=[
+ {titolo:'Late Night Session',genere:'House · Tech house',durata:'62 min',anno:'2026',col:'#ff4a2e',link:'#'},
+ {titolo:'Sunset Aperitivo',genere:'Deep house · Disco',durata:'48 min',anno:'2026',col:'#c3c6ff',link:'#'},
+ {titolo:'Back to the 90s',genere:'Classici dance anni \'90',durata:'75 min',anno:'2025',col:'#f5f2ec',link:'#'}
+];
+
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ev=EVENTI.map(e=>({...e,dt:parse(e.data)}));
+const prossimi=ev.filter(e=>e.dt>=today).sort((a,b)=>a.dt-b.dt);
+const passati=ev.filter(e=>e.dt<today).sort((a,b)=>b.dt-a.dt);
+
+const list=document.getElementById('evlist');
+const row=(e,past)=>`<li class="ev${past?' past':''}">
+ <div class="d"><b>${e.dt.getDate()}</b><span>${MESI[e.dt.getMonth()]} ${e.dt.getFullYear()}</span></div>
+ <div><h3>${esc(e.nome)}</h3><p>${esc(e.luogo)} · ${GIORNI[e.dt.getDay()]}, ore ${esc(e.ora)}</p></div>
+ <div class="act">${past?'<span class="tag" style="background:var(--lilac)">Fatto</span>':`<a class="btn" href="${esc(e.link||'#contatti')}">Info</a>`}</div>
+</li>`;
+const show=which=>{
+ const past=which==='past';
+ document.getElementById('t-next').setAttribute('aria-selected',!past);
+ document.getElementById('t-past').setAttribute('aria-selected',past);
+ const arr=past?passati:prossimi;
+ list.innerHTML=arr.length?arr.map(e=>row(e,past)).join(''):`<li class="empty">${past?'Nessun evento passato in elenco.':'Nuove date in arrivo: seguimi su Instagram.'}</li>`;
+};
+document.getElementById('t-next').addEventListener('click',()=>show('next'));
+document.getElementById('t-past').addEventListener('click',()=>show('past'));
+show('next');
+
+const nb=document.getElementById('nextbar');
+if(prossimi.length){const e=prossimi[0];nb.innerHTML=`<span>Prossima data</span><strong>${e.dt.getDate()} ${MESI[e.dt.getMonth()]}</strong><span>${esc(e.nome)} · ${esc(e.luogo)}</span><a href="#eventi">Tutte le date</a>`}
+else nb.innerHTML='<span>Nuove date in arrivo.</span><a href="#contatti">Prenota Ruben</a>';
+
+// seeded random for grooves and waveforms
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const g=document.getElementById('grooves');
+let gr='';for(let r=80;r<190;r+=3.2)gr+=`<circle cx="200" cy="200" r="${r.toFixed(1)}" stroke-width="${(0.6+rnd()*0.9).toFixed(2)}"/>`;
+g.innerHTML=gr;
+
+const bars=(n,s)=>{seed=s;const a=[];for(let i=0;i<n;i++){const t=i/n;a.push(0.2+0.8*Math.abs(Math.sin(t*9+rnd()*1.4))*(0.55+rnd()*0.45))}return a};
+const wave=document.getElementById('wave');
+const drawWave=()=>{const W=wave.clientWidth,H=wave.clientHeight;const n=Math.max(30,Math.floor(W/9));const a=bars(n,11);const w=W/n;
+ wave.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ wave.innerHTML=a.map((v,i)=>{const h=v*H;return `<rect x="${(i*w+1.5).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(w-3).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${i<n*0.38?'#ff4a2e':'#0b0e3a'}" opacity="${i<n*0.38?1:.55}"/>`}).join('')};
+const roW=new ResizeObserver(drawWave);roW.observe(wave);
+
+const mg=document.getElementById('mixgrid');
+mg.innerHTML=MIX.map((m,k)=>`<article class="mix">
+ <div class="cover" style="background:${m.col}"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#0b0e3a"/><circle cx="36" cy="36" r="24" fill="none" stroke="#fff" stroke-opacity=".12"/><circle cx="36" cy="36" r="17" fill="none" stroke="#fff" stroke-opacity=".12"/><circle cx="36" cy="36" r="11" fill="${m.col}"/><circle cx="36" cy="36" r="2.5" fill="#0b0e3a"/></svg></div>
+ <div><h3>${esc(m.titolo)}</h3><p class="meta">${esc(m.genere)} · ${esc(m.durata)} · ${esc(m.anno)}</p></div>
+ <div class="player">
+  <button class="play" type="button" data-k="${k}" aria-label="Riproduci ${esc(m.titolo)}"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+  <div class="bar" data-k="${k}"><svg preserveAspectRatio="none"></svg></div>
+  <a href="${esc(m.link)}">SoundCloud</a>
+ </div>
+</article>`).join('');
+const prog=[0,0,0];
+const drawBars=()=>{document.querySelectorAll('.bar').forEach(b=>{const k=+b.dataset.k;const s=b.firstElementChild;const W=b.clientWidth,H=b.clientHeight;const n=Math.max(20,Math.floor(W/5));const a=bars(n,31+k*13);const w=W/n;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=a.map((v,i)=>{const h=Math.max(3,v*H);return `<rect x="${(i*w).toFixed(1)}" y="${((H-h)/2).toFixed(1)}" width="${Math.max(1,w-1.5).toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${i/n<prog[k]?'#ff4a2e':'#c3c6ff'}" opacity="${i/n<prog[k]?1:.5}"/>`}).join('')})};
+const roB=new ResizeObserver(drawBars);roB.observe(mg);
+mg.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const k=+b.dataset.k;prog[k]=prog[k]>0?0:0.3;drawBars();
+ const lbl=b.closest('.mix').querySelector('.meta');if(prog[k]>0&&!lbl.dataset.n){lbl.dataset.n=1;lbl.insertAdjacentHTML('beforeend','<br><span style="color:var(--hot)">Anteprima: qui partirà il player vero.</span>')}});
+
+const f=document.getElementById('form');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const name=document.getElementById('f-name').value.trim(),mail=document.getElementById('f-mail').value.trim(),msg=document.getElementById('f-msg').value.trim();
+ const err=document.getElementById('f-err'),ok=document.getElementById('f-ok');
+ const miss=[];if(!name)miss.push('nome');if(!/^\S+@\S+\.\S+$/.test(mail))miss.push('email valida');if(!msg)miss.push('messaggio');
+ if(miss.length){err.textContent='Manca: '+miss.join(', ')+'.';ok.classList.remove('on');return}
+ err.textContent='';ok.textContent='Grazie '+name+'! Questa è un\'anteprima: il modulo non invia ancora messaggi. Sul sito vero la richiesta arriverà a Ruben via email.';ok.classList.add('on');
+});
+document.getElementById('yr').textContent=today.getFullYear();
+}
+</script>
+</body>
+</html>
