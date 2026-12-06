@@ -148,23 +148,29 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 .bgl.white::after{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82) 50%,rgba(255,255,255,.95))}
 .events,.contact{background-color:transparent}
 
-/* event types: video per type */
+/* event types: full-bleed background video per type */
 .evb{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#000}
-.evbg{position:absolute;inset:0;z-index:-1}
-.evbg img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;filter:grayscale(1) blur(24px) brightness(.45);transform:scale(1.1)}
-.evin{max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,96px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
-.evb.flip .evtx{order:2}
-.evk{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd;margin:0 0 8px}
+.evbg{display:none}
+.evin{position:relative;min-height:min(92svh,860px);display:grid;align-items:end}
+.evv{position:absolute;inset:0;z-index:-1}
+.evv video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.evv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.15) 100%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.6))}
+.evb.flip .evv::after{background:linear-gradient(270deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.15) 100%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.6))}
+.evtx{max-width:1240px;width:100%;margin:0 auto;padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.evtx>*{max-width:560px}
+.evb.flip .evtx>*{margin-left:auto}
+.evb.flip .evtx{text-align:right}
+.evb.flip .evtx p:not(.evk){margin-left:auto}
+.evk{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#cfcfcf;margin:0 0 8px}
 .evtx h2{font-size:clamp(52px,8vw,112px)}
-.evtx p:not(.evk){font-size:clamp(17px,1.5vw,20px);max-width:30em;margin:18px 0 28px;color:#e6e6e6}
-.evv{justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
-.evv video{width:100%;height:100%;object-fit:cover;display:block}
+.evtx p:not(.evk){font-size:clamp(17px,1.5vw,20px);max-width:30em;margin:18px 0 28px;color:#eee}
 .evnote{margin:0;background:#000;color:#8a8a8a;font-size:13px;padding:10px max(5vw,16px) 24px}
 @media (max-width:760px){
- .evin{display:block;min-height:88svh;position:relative;padding:0}
- .evv{position:absolute;inset:0;width:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
- .evv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 80%)}
- .evtx{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 max(5vw,16px) 36px}
+ .evin{min-height:88svh}
+ .evv::after,.evb.flip .evv::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 80%)}
+ .evb.flip .evtx{text-align:left}
+ .evb.flip .evtx>*,.evb.flip .evtx p:not(.evk){margin-left:0}
+ .evtx{padding:0 max(5vw,16px) 36px}
  .evtx p:not(.evk){margin:12px 0 20px}
 }
 
@@ -326,7 +332,7 @@ footer a{color:var(--paper);font-weight:600}
    <p>Partenze, arrivi e premiazioni con la carica giusta. Ruben porta la consolle a gare e manifestazioni all'aperto e accompagna atleti e pubblico dal primo all'ultimo metro.</p>
    <a class="btn hot" href="#contatti" data-type="Evento sportivo">Prenota per un evento sportivo →</a>
   </div>
-  <div class="evv"><video class="evvid" muted loop playsinline preload="metadata" poster="media/ev-sport.jpg" aria-hidden="true"><source src="media/ev-sport.mp4" type="video/mp4"></video></div>
+  <div class="evv"><video class="evvid" muted loop playsinline preload="metadata" poster="media/ev-sport.jpg" style="object-position:50% 72%" aria-hidden="true"><source src="media/ev-sport.mp4" type="video/mp4"></video></div>
  </div>
 </section>
 <section class="evb flip" aria-label="Sfilate ed eventi aziendali">
