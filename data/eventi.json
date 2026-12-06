@@ -1,0 +1,66 @@
+[
+ {
+  "data": "2026-12-13",
+  "ora": "23:30",
+  "nome": "Winter Club Night",
+  "luogo": "Club di esempio",
+  "citta": "Trento",
+  "link": ""
+ },
+ {
+  "data": "2026-12-24",
+  "ora": "22:00",
+  "nome": "Vigilia in consolle",
+  "luogo": "Locale di esempio",
+  "citta": "Rovereto",
+  "link": ""
+ },
+ {
+  "data": "2026-12-31",
+  "ora": "23:00",
+  "nome": "Capodanno 2027",
+  "luogo": "Discoteca di esempio",
+  "citta": "Riva del Garda",
+  "link": ""
+ },
+ {
+  "data": "2027-01-17",
+  "ora": "18:30",
+  "nome": "Aperitivo house",
+  "luogo": "Bar di esempio",
+  "citta": "Trento",
+  "link": ""
+ },
+ {
+  "data": "2026-11-22",
+  "ora": "23:30",
+  "nome": "Saturday Session",
+  "luogo": "Club di esempio",
+  "citta": "Trento",
+  "link": ""
+ },
+ {
+  "data": "2026-11-01",
+  "ora": "22:00",
+  "nome": "Halloween Party",
+  "luogo": "Locale di esempio",
+  "citta": "Bolzano",
+  "link": ""
+ },
+ {
+  "data": "2026-10-11",
+  "ora": "21:00",
+  "nome": "Festa privata",
+  "luogo": "Villa di esempio",
+  "citta": "Lago di Garda",
+  "link": ""
+ },
+ {
+  "data": "2026-08-15",
+  "ora": "22:00",
+  "nome": "Ferragosto in spiaggia",
+  "luogo": "Lido di esempio",
+  "citta": "Riva del Garda",
+  "link": ""
+ }
+]

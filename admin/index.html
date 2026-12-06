@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Date Dj Ruben G.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool: calm, big targets, nothing to learn
+   IDEA the paper running order a DJ keeps in the booth: dates in a column, one form to add the next
+   PICTURE the list of upcoming dates itself, large hanging dates
+   COLOUR white and ink #0b0b0b like the site, grey for past dates, one red only for delete
+   TYPE Big Shoulders Display for dates and title, Archivo for text
+   LAYOUT one column up to 760px: header, form, upcoming list, past list, sticky save bar */
+:root{color-scheme:light;--ink:#0b0b0b;--mute:#6b6b6b;--line:#e3e1dc;--bg:#fff;--soft:#f4f3f0;--red:#c62828}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;padding-bottom:110px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:24px}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:42px;width:auto}
+header h1{font:900 26px/1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;margin:0;margin-right:auto}
+h2{font:900 30px/1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;margin:32px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:800 16px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn.line{background:#fff;color:var(--ink)}
+.btn.small{min-height:44px;padding:0 16px;font-size:14px}
+.btn.del{border-color:var(--red);color:var(--red);background:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+label{display:block;font-weight:600;font-size:15px}
+label>input{display:block;margin-top:6px}
+input{font:16px Archivo,sans-serif;width:100%;min-height:48px;padding:10px 12px;border:1px solid #bdbbb6;border-radius:10px;background:#fff;color:var(--ink)}
+.req{color:var(--red)}
+.card{background:var(--soft);border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.full{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.msg{border-radius:10px;padding:12px 14px;margin:14px 0 0;font-weight:600}
+.msg.ok{background:#e8f3ea;color:#1b5e20}
+.msg.err{background:#fdecea;color:var(--red)}
+.msg.info{background:var(--soft)}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .d{font:900 34px/0.95 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
+.item .d small{display:block;font-size:15px;letter-spacing:.04em;color:var(--mute);white-space:normal;margin-top:2px}
+.item b{display:block;font-size:17px}
+.item span{color:var(--mute);font-size:15px}
+.item .ia{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.item.edit{background:var(--soft)}
+.past .item .d{color:var(--mute)}
+.empty{padding:18px 0;color:var(--mute)}
+details summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0}
+.bar p{margin:0;flex:1;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-right:8px}
+.dirty .dot{background:var(--red)}
+.login{max-width:480px}
+.hidden{display:none!important}
+@media (max-width:560px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .item{grid-template-columns:5.2em minmax(0,1fr)}
+ .item .ia{grid-column:1/-1;justify-content:flex-start}
+ .item .d{font-size:28px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <img src="../media/firma.png" alt="Dj Ruben G." width="102" height="42">
+ <h1>Le mie date</h1>
+ <a class="btn line small" href="../#eventi">Vai al sito</a>
+ <button class="btn line small hidden" id="logout" type="button">Esci</button>
+</div></header>
+
+<main class="wrap">
+ <section id="login" class="login">
+  <h2>Area riservata</h2>
+  <p>Inserisci la chiave di accesso che ti ha dato Marco. Serve una volta sola su ogni telefono o computer.</p>
+  <form id="lf" class="card" novalidate>
+   <label for="tok">Chiave di accesso<input id="tok" type="password" autocomplete="current-password" spellcheck="false"></label>
+   <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:400"><input id="rem" type="checkbox" checked style="width:22px;min-height:22px;margin:0">Ricordami su questo dispositivo</label>
+   <div class="acts"><button class="btn" type="submit">Entra</button><button class="btn line" type="button" id="demo">Prova senza salvare</button></div>
+   <div id="lmsg"></div>
+  </form>
+ </section>
+
+ <section id="app" class="hidden">
+  <div id="modeinfo"></div>
+  <h2 id="ftitle">Aggiungi una data</h2>
+  <form id="ef" class="card" novalidate>
+   <div class="grid">
+    <label>Data <span class="req">*</span><input id="f-data" type="date" required></label>
+    <label>Ora<input id="f-ora" type="time"></label>
+    <label class="full">Nome della serata <span class="req">*</span><input id="f-nome" maxlength="80" placeholder="Per esempio: Saturday Session"></label>
+    <label>Locale<input id="f-luogo" maxlength="80" placeholder="Nome del locale"></label>
+    <label>Città<input id="f-citta" maxlength="60" placeholder="Per esempio: Trento"></label>
+    <label class="full">Link biglietti o evento<input id="f-link" type="url" placeholder="https://… (facoltativo)"></label>
+   </div>
+   <div class="acts"><button class="btn" type="submit" id="fsub">Aggiungi alla lista</button><button class="btn line hidden" type="button" id="fcancel">Annulla modifica</button></div>
+   <div id="fmsg"></div>
+  </form>
+
+  <h2>Prossime date</h2>
+  <ul class="list" id="next"></ul>
+  <details class="past"><summary id="pastsum">Date passate</summary><ul class="list" id="past"></ul></details>
+ </section>
+</main>
+
+<div class="bar hidden" id="bar"><div class="wrap">
+ <p id="bstate"><span class="dot"></span>Nessuna modifica</p>
+ <button class="btn" id="save" type="button" disabled>Pubblica sul sito</button>
+</div></div>
+<div class="wrap" id="smsg" style="position:fixed;left:0;right:0;bottom:84px;z-index:6;pointer-events:none"></div>
+
+<script>
+{
+const REPO='marcogialdi/DJRubenGianmoena', BRANCH='main', PATH='data/eventi.json';
+const API=`https://api.github.com/repos/${REPO}`;
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GG=['dom','lun','mar','mer','gio','ven','sab'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(el,text,kind)=>{$(el).innerHTML=text?`<p class="msg ${kind}">${esc(text)}</p>`:''};
+let token='',demo=false,sha=null,list=[],editing=-1,dirty=false;
+const store={get(){try{return localStorage.getItem('rubenTok')||''}catch(e){return ''}},set(v){try{localStorage.setItem('rubenTok',v)}catch(e){}},del(){try{localStorage.removeItem('rubenTok')}catch(e){}}};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const b64enc=str=>{const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)};
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,...(opt.headers||{})}});
+
+const setDirty=v=>{dirty=v;$('bar').classList.toggle('dirty',v);$('bstate').innerHTML=`<span class="dot"></span>${v?'Modifiche da pubblicare':'Tutto pubblicato'}`;$('save').disabled=!v||demo};
+
+const render=()=>{
+ const withIdx=list.map((e,i)=>({...e,i,dt:parse(e.data)}));
+ const nx=withIdx.filter(e=>e.dt>=today).sort((a,b)=>a.dt-b.dt);
+ const ps=withIdx.filter(e=>e.dt<today).sort((a,b)=>b.dt-a.dt);
+ const li=e=>`<li class="item${e.i===editing?' edit':''}"><div class="d">${e.dt.getDate()} ${MESI[e.dt.getMonth()]}<small>${GG[e.dt.getDay()]} ${e.dt.getFullYear()}${e.ora?' · '+esc(e.ora):''}</small></div>
+  <div><b>${esc(e.nome)}</b><span>${esc([e.luogo,e.citta].filter(Boolean).join(', '))}</span></div>
+  <div class="ia"><button class="btn line small" type="button" data-ed="${e.i}">Modifica</button><button class="btn del small" type="button" data-rm="${e.i}">Elimina</button></div></li>`;
+ $('next').innerHTML=nx.length?nx.map(li).join(''):'<li class="empty">Nessuna data in programma. Aggiungine una qui sopra.</li>';
+ $('past').innerHTML=ps.length?ps.map(li).join(''):'<li class="empty">Nessuna data passata.</li>';
+ $('pastsum').textContent=`Date passate (${ps.length})`;
+};
+
+const resetForm=()=>{editing=-1;$('ef').reset();$('ftitle').textContent='Aggiungi una data';$('fsub').textContent='Aggiungi alla lista';$('fcancel').classList.add('hidden')};
+
+const load=async()=>{
+ if(demo){const r=await fetch('../data/eventi.json?v='+Date.now());list=await r.json();sha=null;return}
+ const r=await gh(`/contents/${PATH}?ref=${BRANCH}&t=${Date.now()}`);
+ if(r.status===404){list=[];sha=null;return}
+ if(!r.ok)throw new Error('load '+r.status);
+ const j=await r.json();sha=j.sha;list=JSON.parse(b64dec(j.content));
+};
+
+const enter=async()=>{
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');$('logout').classList.toggle('hidden',demo);
+ $('modeinfo').innerHTML=demo?'<p class="msg info">Modalità prova: puoi aggiungere e modificare, ma niente viene pubblicato sul sito.</p>':'';
+ try{await load()}catch(e){say('modeinfo','Non riesco a leggere le date. Controlla la connessione e ricarica la pagina.','err')}
+ render();setDirty(false);
+};
+
+$('lf').addEventListener('submit',async e=>{e.preventDefault();
+ const t=$('tok').value.trim();if(!t){say('lmsg','Inserisci la chiave di accesso.','err');return}
+ say('lmsg','Controllo la chiave…','info');token=t;
+ try{const r=await gh('');const j=await r.json();
+  if(!r.ok||!j.permissions||!j.permissions.push){token='';say('lmsg','Chiave non valida o senza permesso di modifica. Chiedi a Marco una chiave nuova.','err');return}
+  if($('rem').checked)store.set(t);else store.del();
+  say('lmsg','','');demo=false;enter();
+ }catch(err){token='';say('lmsg','Non riesco a contattare GitHub. Controlla la connessione e riprova.','err')}
+});
+$('demo').addEventListener('click',()=>{demo=true;enter()});
+$('logout').addEventListener('click',()=>{store.del();location.reload()});
+
+$('ef').addEventListener('submit',e=>{e.preventDefault();
+ const v={data:$('f-data').value,ora:$('f-ora').value,nome:$('f-nome').value.trim(),luogo:$('f-luogo').value.trim(),citta:$('f-citta').value.trim(),link:$('f-link').value.trim()};
+ const miss=[];if(!/^\d{4}-\d{2}-\d{2}$/.test(v.data))miss.push('data');if(!v.nome)miss.push('nome della serata');
+ if(v.link&&!/^https?:\/\//i.test(v.link))miss.push('link valido (deve iniziare con https://)');
+ if(miss.length){say('fmsg','Manca: '+miss.join(', ')+'.','err');return}
+ if(editing>=0){list[editing]=v;say('fmsg','Data aggiornata. Ricordati di premere "Pubblica sul sito".','ok')}
+ else{list.push(v);say('fmsg','Data aggiunta. Ricordati di premere "Pubblica sul sito".','ok')}
+ resetForm();render();setDirty(true);
+});
+$('fcancel').addEventListener('click',()=>{resetForm();say('fmsg','','');render()});
+
+document.addEventListener('click',e=>{
+ const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
+ if(ed){const i=+ed.dataset.ed,v=list[i];editing=i;
+  $('f-data').value=v.data||'';$('f-ora').value=v.ora||'';$('f-nome').value=v.nome||'';$('f-luogo').value=v.luogo||'';$('f-citta').value=v.citta||'';$('f-link').value=v.link||'';
+  $('ftitle').textContent='Modifica la data';$('fsub').textContent='Salva la modifica';$('fcancel').classList.remove('hidden');say('fmsg','','');render();
+  $('ftitle').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(rm){const i=+rm.dataset.rm;
+  if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='Conferma';setTimeout(()=>{if(rm.isConnected){rm.dataset.sure='';rm.textContent='Elimina'}},3000);return}
+  list.splice(i,1);if(editing===i)resetForm();render();setDirty(true)}
+});
+
+$('save').addEventListener('click',async()=>{
+ if(demo||!dirty)return;$('save').disabled=true;say('smsg','Pubblico…','info');
+ const sorted=[...list].sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:0);
+ const body={message:'Aggiornate le date degli eventi',content:b64enc(JSON.stringify(sorted,null,1)+'\n'),branch:BRANCH};if(sha)body.sha=sha;
+ try{const r=await gh(`/contents/${PATH}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){say('smsg','Le date sono state cambiate da un altro dispositivo. Ricarica la pagina e rifai la modifica.','err');$('save').disabled=false;return}
+  if(r.status===401||r.status===403){say('smsg','La chiave non è più valida. Esci e rientra con una chiave nuova.','err');$('save').disabled=false;return}
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();sha=j.content.sha;list=sorted;render();setDirty(false);
+  say('smsg','Fatto! Il sito si aggiorna entro un paio di minuti.','ok');setTimeout(()=>say('smsg','',''),6000);
+ }catch(err){say('smsg','Pubblicazione non riuscita. Controlla la connessione e riprova.','err');$('save').disabled=false}
+});
+addEventListener('beforeunload',e=>{if(dirty&&!demo){e.preventDefault();e.returnValue=''}});
+
+const saved=store.get();
+if(saved){token=saved;gh('').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.permissions&&j.permissions.push){demo=false;enter()}else{token='';store.del()}}).catch(()=>{token=''})}
+}
+</script>
+</body>
+</html>

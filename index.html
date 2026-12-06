@@ -448,7 +448,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const MESIL=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const GG=['dom','lun','mar','mer','gio','ven','sab'];
-// Eventi di esempio (AAAA-MM-GG)
+// Date di riserva, usate solo se data/eventi.json non si carica
 const EVENTI=[
  {data:'2026-12-13',ora:'23:30',nome:'Winter Club Night',luogo:'Club di esempio',citta:'Trento'},
  {data:'2026-12-24',ora:'22:00',nome:'Vigilia in consolle',luogo:'Locale di esempio',citta:'Rovereto'},
@@ -468,32 +468,38 @@ const MIX=[
 
 let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
-/* events */
-const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+/* events: dates come from data/eventi.json (edited from the admin page); the list above is only a fallback */
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const ev=EVENTI.map(e=>({...e,dt:parse(e.data)}));
-const next=ev.filter(e=>e.dt>=today).sort((a,b)=>a.dt-b.dt);
-const past=ev.filter(e=>e.dt<today).sort((a,b)=>b.dt-a.dt);
 const rows=document.getElementById('rows');
+let next=[],past=[],tab='next';
+const safeLink=u=>/^https?:\/\//i.test(u||'')?u:'#contatti';
 const row=(e,p)=>`<li class="row${p?' past':''}">
- <div class="d">${e.dt.getDate()} ${MESI[e.dt.getMonth()]}<small>${GG[e.dt.getDay()]} · ${esc(e.ora)} · ${e.dt.getFullYear()}</small></div>
+ <div class="d">${e.dt.getDate()} ${MESI[e.dt.getMonth()]}<small>${GG[e.dt.getDay()]}${e.ora?' · '+esc(e.ora):''} · ${e.dt.getFullYear()}</small></div>
  <h3>${esc(e.nome)}</h3>
- <div class="w">${esc(e.citta)}<span>${esc(e.luogo)}</span></div>
- <a class="go" href="#contatti" aria-label="Info su ${esc(e.nome)}">↗</a>
+ <div class="w">${esc(e.citta||'')}<span>${esc(e.luogo||'')}</span></div>
+ <a class="go" href="${esc(safeLink(e.link))}" aria-label="Info su ${esc(e.nome)}">↗</a>
 </li>`;
-const show=w=>{const p=w==='past';
+const show=w=>{tab=w;const p=w==='past';
  document.getElementById('t-next').setAttribute('aria-selected',!p);document.getElementById('t-past').setAttribute('aria-selected',p);
  const a=p?past:next;rows.innerHTML=a.length?a.map(e=>row(e,p)).join(''):`<li class="row"><div class="w">${p?'Nessuna data passata in elenco.':'Nuove date in arrivo: seguimi su Instagram.'}</div></li>`};
 document.getElementById('t-next').addEventListener('click',()=>show('next'));
 document.getElementById('t-past').addEventListener('click',()=>show('past'));
-show('next');
-const cities=new Set(ev.map(e=>e.citta)).size;
-document.getElementById('count').innerHTML=`<div><b>${next.length}</b><span>date in arrivo</span></div><div><b>${past.length}</b><span>serate in archivio</span></div><div><b>${cities}</b><span>città</span></div>`;
-
-const n0=next[0];
-if(n0){document.getElementById('nx').textContent=`${n0.dt.getDate()} ${MESIL[n0.dt.getMonth()]}`;document.getElementById('dock-t').textContent=`Prossima: ${n0.dt.getDate()} ${MESI[n0.dt.getMonth()]} · ${n0.citta}`}
-const tk=next.map(e=>`<span>${e.dt.getDate()} ${MESI[e.dt.getMonth()]} · ${esc(e.nome)} · ${esc(e.citta)}</span>`).join('')||'<span>Nuove date in arrivo</span>';
-document.getElementById('tick').innerHTML=tk+tk+tk+tk;
+const renderEvents=list=>{
+ const ev=(Array.isArray(list)?list:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.data)&&e.nome).map(e=>({...e,dt:parse(e.data)}));
+ next=ev.filter(e=>e.dt>=today).sort((a,b)=>a.dt-b.dt);
+ past=ev.filter(e=>e.dt<today).sort((a,b)=>b.dt-a.dt);
+ show(tab);
+ const cities=new Set(ev.map(e=>e.citta).filter(Boolean)).size;
+ document.getElementById('count').innerHTML=`<div><b>${next.length}</b><span>date in arrivo</span></div><div><b>${past.length}</b><span>serate in archivio</span></div><div><b>${cities}</b><span>città</span></div>`;
+ const n0=next[0];
+ if(n0){document.getElementById('nx').textContent=`${n0.dt.getDate()} ${MESIL[n0.dt.getMonth()]}`;document.getElementById('dock-t').textContent=`Prossima: ${n0.dt.getDate()} ${MESI[n0.dt.getMonth()]}${n0.citta?' · '+n0.citta:''}`}
+ else{document.getElementById('nx').textContent='in arrivo';document.getElementById('dock-t').textContent='Nuove date in arrivo'}
+ const tk=next.map(e=>`<span>${e.dt.getDate()} ${MESI[e.dt.getMonth()]} · ${esc(e.nome)}${e.citta?' · '+esc(e.citta):''}</span>`).join('')||'<span>Nuove date in arrivo</span>';
+ document.getElementById('tick').innerHTML=tk+tk+tk+tk;
+};
+renderEvents(EVENTI);
+fetch('data/eventi.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(renderEvents).catch(()=>{});
 
 /* cover art: four generative styles */
 const art=(m,id)=>{const [a,b]=m.c;seed=17+m.k*31;let s=`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${a}"/>`;
